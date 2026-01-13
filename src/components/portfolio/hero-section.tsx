@@ -3,9 +3,8 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { contactDetails } from "@/lib/resume-data";
-import { MapPin, Mail, Phone, Sparkles } from "lucide-react";
+import { MapPin, Mail, Phone } from "lucide-react";
 import { AnimatedSection } from "./animated-section";
-import { ResumeGeneratorDialog } from "./resume-generator-dialog";
 
 export function HeroSection() {
   return (
@@ -51,12 +50,6 @@ export function HeroSection() {
               <Button asChild variant="default" size="lg">
                 <a href="#contact">Contact Me</a>
               </Button>
-               <ResumeGeneratorDialog>
-                <Button variant="outline" size="lg">
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  AI Resume Builder
-                </Button>
-              </ResumeGeneratorDialog>
             </div>
           </div>
         </div>
