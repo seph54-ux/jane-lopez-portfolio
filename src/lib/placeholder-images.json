@@ -3,7 +3,7 @@
     {
       "id": "jane-lopez-profile",
       "description": "Profile picture of Jane Lopez",
-      "imageUrl": "/jane-corpo.png",
+      "imageUrl": "./app/images",
       "imageHint": "professional woman"
     }
   ]

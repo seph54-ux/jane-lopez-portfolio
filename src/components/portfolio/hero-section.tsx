@@ -1,34 +1,28 @@
+"use client";
+
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { contactDetails } from "@/lib/resume-data";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { MapPin, Mail, Phone } from "lucide-react";
+import { MapPin, Mail, Phone, Sparkles } from "lucide-react";
 import { AnimatedSection } from "./animated-section";
 import { ResumeGeneratorDialog } from "./resume-generator-dialog";
-import { Sparkles } from "lucide-react";
 
 export function HeroSection() {
-  const profileImage = PlaceHolderImages.find(
-    (img) => img.id === "jane-lopez-profile"
-  );
-
   return (
     <AnimatedSection id="home" className="w-full">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div className="relative mx-auto w-fit">
             <div className="absolute inset-0.5 -m-0.5 rounded-full bg-gradient-to-tr from-accent to-primary opacity-50 blur-xl"></div>
-            {profileImage && (
-              <Image
-                src={profileImage.imageUrl}
-                alt={profileImage.description}
-                data-ai-hint={profileImage.imageHint}
+            <Image
+                src="https://picsum.photos/seed/jane-lopez/300/300"
+                alt="Profile picture of Jane Lopez"
                 width={300}
                 height={300}
                 className="relative h-[250px] w-[250px] rounded-full object-cover shadow-lg md:h-[300px] md:w-[300px]"
                 priority
+                data-ai-hint="professional woman"
               />
-            )}
           </div>
           <div className="space-y-4 text-center lg:text-left">
             <div className="space-y-2">
@@ -57,6 +51,12 @@ export function HeroSection() {
               <Button asChild variant="default" size="lg">
                 <a href="#contact">Contact Me</a>
               </Button>
+               <ResumeGeneratorDialog>
+                <Button variant="outline" size="lg">
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  AI Resume Builder
+                </Button>
+              </ResumeGeneratorDialog>
             </div>
           </div>
         </div>
