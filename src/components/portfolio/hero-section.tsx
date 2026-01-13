@@ -15,7 +15,7 @@ export function HeroSection() {
           <div className="relative mx-auto w-fit">
             <div className="absolute inset-0.5 -m-0.5 rounded-full bg-gradient-to-tr from-accent to-primary opacity-50 blur-xl"></div>
             <Image
-                src="https://picsum.photos/seed/jane-lopez/300/300"
+                src="/images/jane-corpo.png"
                 alt="Profile picture of Jane Lopez"
                 width={300}
                 height={300}
