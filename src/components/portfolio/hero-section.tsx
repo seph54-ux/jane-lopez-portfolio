@@ -4,6 +4,8 @@ import { contactDetails } from "@/lib/resume-data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { AnimatedSection } from "./animated-section";
+import { ResumeGeneratorDialog } from "./resume-generator-dialog";
+import { Sparkles } from "lucide-react";
 
 export function HeroSection() {
   const profileImage = PlaceHolderImages.find(

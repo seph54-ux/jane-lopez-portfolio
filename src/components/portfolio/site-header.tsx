@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ResumeGeneratorDialog } from "./resume-generator-dialog";
+import { Sparkles } from "lucide-react";
 
 const navItems = [
   { href: "#home", label: "Home" },
@@ -55,6 +56,14 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
+        <div className="ml-auto">
+          <ResumeGeneratorDialog>
+            <Button variant="outline">
+              <Sparkles className="mr-2 h-4 w-4" />
+              AI Resume Builder
+            </Button>
+          </ResumeGeneratorDialog>
+        </div>
       </div>
     </header>
   );
