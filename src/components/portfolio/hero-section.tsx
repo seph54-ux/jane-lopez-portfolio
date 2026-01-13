@@ -2,9 +2,8 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { contactDetails } from "@/lib/resume-data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { MapPin, Mail, Phone, Bot } from "lucide-react";
+import { MapPin, Mail, Phone } from "lucide-react";
 import { AnimatedSection } from "./animated-section";
-import { ResumeGeneratorDialog } from "./resume-generator-dialog";
 
 export function HeroSection() {
   const profileImage = PlaceHolderImages.find(
@@ -56,12 +55,6 @@ export function HeroSection() {
               <Button asChild variant="default" size="lg">
                 <a href="#contact">Contact Me</a>
               </Button>
-              <ResumeGeneratorDialog>
-                <Button variant="outline" size="lg">
-                  <Bot className="mr-2 h-5 w-5" />
-                  AI Resume Builder
-                </Button>
-              </ResumeGeneratorDialog>
             </div>
           </div>
         </div>
