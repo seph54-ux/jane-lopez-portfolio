@@ -4,7 +4,7 @@ export const contactDetails = {
     name: "JANE M. LOPEZ",
     address: "#460 San Juan, Sto. Tomas, Batangas",
     email: "janel9295@gmail.com",
-    phone: "09752278161",
+    phone: "+6397 5628 9019",
 };
 
 export const professionalSummary = "Dedicated and detail-oriented business professional with experience in sales, human resources administration, quality control, purchasing, and general administration. Proven ability to manage records, coordinate with clients and vendors, and support business operations efficiently. Seeking to contribute skills, knowledge, and adaptability to a growth-oriented organization while continuously developing professionally.";
@@ -124,6 +124,6 @@ export const skills = [
 ];
 
 export const characterReference = {
-    name: "Kimberly Natanauan",
-    phone: "09692395287",
+    name: "Philjoseph Orlina",
+    phone: "+6399 4118 6244",
 };

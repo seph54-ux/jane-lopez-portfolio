@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
+import emailjs from "@emailjs/browser";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -28,6 +30,7 @@ const formSchema = z.object({
 });
 
 export function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null);
   const { toast } = useToast();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -38,13 +41,30 @@ export function ContactSection() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    if (!formRef.current) return;
+
+    try {
+      await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!
+      );
+      toast({
+        title: "Message Sent!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+    } catch (error) {
+      console.error("Failed to send the message, please try again.", error);
+      toast({
+        title: "Error",
+        description: "Failed to send the message, please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      form.reset();
+    }
   }
 
   return (
@@ -73,6 +93,7 @@ export function ContactSection() {
           <div className="w-full">
             <Form {...form}>
               <form
+                ref={formRef}
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="space-y-4"
               >
