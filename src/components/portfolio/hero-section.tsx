@@ -18,7 +18,7 @@ export function HeroSection() {
                 alt="Profile picture of Jane Lopez"
                 width={300}
                 height={300}
-                className="relative h-[250px] w-[250px] rounded-full object-cover shadow-lg md:h-[300px] md:w-[300px]"
+                className="relative z-10 h-[250px] w-[250px] rounded-full object-cover object-top shadow-lg md:h-[300px] md:w-[300px]"
                 priority
                 data-ai-hint="professional woman"
               />
